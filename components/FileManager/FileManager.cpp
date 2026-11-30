@@ -83,6 +83,9 @@ void FileManager::applySetup()
     if (pSysMan)
         _pProtocolExchange = pSysMan->getProtocolExchange();
 
+    // SD card SPI clock (kHz; default 20000, the ESP-IDF default - less for boards whose SD lines can't take it)
+    fileSystem.setSDFreqKHz(configGetLong("SDFreqKHz", 20000));
+
     // Setup file system
     fileSystem.setup(localFsTypeDefault, localFsFormatIfCorrupt, enableSD, sdMOSIPin, sdMISOPin, sdCLKPin, sdCSPin, 
                 defaultToSDIfAvailable, cacheFileSystemInfo, sdScanUsedAtBoot);
