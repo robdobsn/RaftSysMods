@@ -14,9 +14,9 @@
 #define PLACE_IN_FLASH_STORE
 #ifdef PLACE_IN_FLASH_STORE
 #include "esp_attr.h"
-#define PLACE_IN_SECTION(x) __attribute__((section(x)))
+#define BTHOME_PLACE_IN_SECTION(x) __attribute__((section(x)))
 #else
-#define PLACE_IN_SECTION(x)
+#define BTHOME_PLACE_IN_SECTION(x)
 #endif
 
 
@@ -27,7 +27,7 @@ struct BTHomeSensorType {
 };
 
 // BTHome sensor types
-static const BTHomeSensorType BTHOME_SENSOR_TYPES[] PLACE_IN_SECTION(".rodata") = {
+static const BTHomeSensorType BTHOME_SENSOR_TYPES[] BTHOME_PLACE_IN_SECTION(".rodata") = {
     {1, 1},  // 0x00 Packet ID
     {1, 1},  // 0x01 Battery
     {2, 3},  // 0x02 Temperature (0.01 factor)

@@ -220,5 +220,8 @@ bool MQTTManager::sendMQTTMsg(const String& topicName, CommsChannelMsg& msg)
 
 bool MQTTManager::readyToSend(uint32_t channelID, CommsMsgTypeCode msgType, bool& noConn)
 {
-    return true;
+    // Back-pressure: hold publishes while disconnected or while a previous frame is
+    // still partly unsent (publishers keep the message pending and retry)
+    noConn = !_mqttClient.isConnected();
+    return _mqttClient.canPublish();
 }

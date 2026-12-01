@@ -216,6 +216,8 @@ void SerialConsole::setup()
 
     if (_baudRate != 0)
     {
+        #pragma GCC diagnostic push
+        #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
         const uart_config_t uart_config = {
                 .baud_rate = _baudRate,
                 .data_bits = UART_DATA_8_BITS,
@@ -232,6 +234,7 @@ void SerialConsole::setup()
                 .flags = {},
 #endif
         };
+        #pragma GCC diagnostic pop
         uartErr = uart_param_config((uart_port_t)_uartNum, &uart_config);
         if (uartErr != ESP_OK)
         {
@@ -276,6 +279,8 @@ void SerialConsole::setup()
 
         // Configure UART. Note that REF_TICK is used so that the baud rate remains
         // correct while APB frequency is changing in light sleep mode
+        #pragma GCC diagnostic push
+        #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
         const uart_config_t uart_config = {
                 .baud_rate = _baudRate,
                 .data_bits = UART_DATA_8_BITS,
@@ -292,6 +297,7 @@ void SerialConsole::setup()
                 .flags = {},
 #endif
         };
+        #pragma GCC diagnostic pop
         esp_err_t err = uart_param_config((uart_port_t)_uartNum, &uart_config);
         if (err != ESP_OK)
         {
